@@ -31,3 +31,11 @@ CREATE TABLE transactions(
     
 
 
+
+DROP PROCEDURE IF EXISTS get_account_balance;
+DELIMITER $$
+CREATE PROCEDURE get_account_balance(IN p_account BIGINT, OUT p_balance DECIMAL(12,2))
+BEGIN
+    SELECT balance INTO p_balance FROM accounts WHERE account_number = p_account;
+END $$
+DELIMITER ;
